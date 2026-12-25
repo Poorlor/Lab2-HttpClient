@@ -1,0 +1,8 @@
+
+*.db
+*.db-shm
+*.db-wal
+.env
+[Bb]in/
+[Oo]bj/
+.vs/
