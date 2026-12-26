@@ -51,25 +51,9 @@ namespace Npp
             }
         }
 
-        async Task<List<Employee>> ReadEmployees(bool waitForServer)
+        public async Task<Overview> Read(Filter filter)
         {
-            for (int attempt = 0; ; attempt++)
-            {
-                try
-                {
-                    return await GetAllPages<Employee>(GetEmployeesAsync);
-                }
-                catch (HttpRequestException e) when (waitForServer && attempt < 60 &&
-                    e.HttpRequestError == HttpRequestError.ConnectionError)
-                {
-                    await Task.Delay(500);
-                }
-            }
-        }
-
-        public async Task<Overview> Read(Filter filter, bool waitForServer = false)
-        {
-            var employees = await ReadEmployees(waitForServer);
+            var employees = await GetAllPages<Employee>(GetEmployeesAsync);
             var contracts = await GetAllPages<Contract>(GetContractsAsync);
             var deliveries = await GetDeliveriesAsync();
             var organizations = await GetOrganizationsAsync();
@@ -100,7 +84,7 @@ namespace Npp
             HttpRequestException { StatusCode: HttpStatusCode.NotFound } =>
                 "Адрес API не найден. Проверьте адрес сервера и версию проекта.",
             HttpRequestException { StatusCode: null } =>
-                "Нет соединения с REST API. Запустите сервер и нажмите «Обновить».",
+                "Нет соединения с REST API. Перезапустите программу.",
             TaskCanceledException => "Время ожидания ответа сервера истекло.",
             JsonException => "Сервер прислал данные в неожиданном формате.",
             _ => e.Message

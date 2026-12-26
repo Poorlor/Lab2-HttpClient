@@ -68,7 +68,7 @@ namespace Npp
             Controls.Add(tabs);
             Controls.Add(filters);
             Controls.Add(strip);
-            Shown += async (_, _) => await Safe(() => LoadData(waitForServer: true));
+            Shown += async (_, _) => await Safe(() => LoadData());
         }
 
         static DateTimePicker Picker() => new() { Format = DateTimePickerFormat.Short, Width = 132, ShowCheckBox = true, Checked = false };
@@ -182,7 +182,7 @@ namespace Npp
         {
             if (data.Alerts.Length > 0) MessageBox.Show(this, string.Join(Environment.NewLine, data.Alerts), "Срок исполнения в ближайшие 7 дней", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-        async Task LoadData(Filter? selection = null, bool waitForServer = false)
+        async Task LoadData(Filter? selection = null)
         {
             if (loading) return;
             loading = true;
@@ -192,7 +192,7 @@ namespace Npp
             try
             {
                 var next = selection ?? active;
-                var result = await api.Read(next, waitForServer);
+                var result = await api.Read(next);
                 if (IsDisposed) return;
                 data = result;
                 active = next;
