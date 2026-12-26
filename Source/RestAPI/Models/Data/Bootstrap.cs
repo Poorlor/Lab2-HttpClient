@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 using RestAPI.Models.Services;
 
 namespace RestAPI.Models.Data;
@@ -11,16 +13,14 @@ public static class Bootstrap
 
     public static async Task Initialize(AppDbContext db)
     {
-        if (await db.Database.CanConnectAsync())
-        {
-            await db.Database.OpenConnectionAsync();
-            using var command = db.Database.GetDbConnection().CreateCommand();
-            command.CommandText = "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='employees'";
-            if (Convert.ToInt32(await command.ExecuteScalarAsync()) > 0) return;
-        }
+        var database = db.GetService<IRelationalDatabaseCreator>();
+        if (!await database.ExistsAsync())
+            await database.CreateAsync();
+
+        if (await database.HasTablesAsync()) return;
 
         await using var transaction = await db.Database.BeginTransactionAsync();
-        using var sql = new StreamReader(Open("SQLite.sql"));
+        using var sql = new StreamReader(Open("PostgreSQL.sql"));
         await db.Database.ExecuteSqlRawAsync(await sql.ReadToEndAsync());
         using var json = Open("seed.json");
         var importer = new ImportService(db);

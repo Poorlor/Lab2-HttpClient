@@ -39,14 +39,9 @@ builder.Services.AddSingleton<IMemoryCache>(new MemoryCache(new MemoryCacheOptio
 }));
 builder.Services.AddSingleton<CacheVersion>();
 
-var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Npp22");
-Directory.CreateDirectory(folder);
-var connection = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder
-{
-    DataSource = Path.Combine(folder, "enterprise.db"),
-    ForeignKeys = true
-};
-builder.Services.AddDbContext<AppDbContext>(opt => opt.UseSqlite(connection.ToString()));
+builder.Services.AddDbContext<AppDbContext>(opt =>
+    opt.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 builder.Services.AddScoped<ICommonService<Employee, int>, EmployeesService>();
 builder.Services.AddScoped<ICommonService<Contract, string>, ContractsService>();
 builder.Services.AddScoped<ICommonService<Organization, (string, int)>, OrganizationsService>();
