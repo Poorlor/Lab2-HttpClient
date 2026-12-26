@@ -1,21 +1,18 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RestAPI.Models;
-using RestAPI.Models.Data;
 using RestAPI.Models.Services;
 
 namespace RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class OrganizationController : ControllerBase
     {
         private readonly OrganizationsService service;
 
-        public OrganizationController(FirstDbContext _db)
+        public OrganizationController(OrganizationsService _service)
         {
-            service = new OrganizationsService(_db);
+            service = _service;
         }
 
         [HttpGet]

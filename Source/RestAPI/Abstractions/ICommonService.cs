@@ -1,4 +1,4 @@
-﻿namespace RestAPI.Models.Abstractions
+﻿namespace RestAPI.Abstractions
 {
     public interface ICommonService<T,K>
     {

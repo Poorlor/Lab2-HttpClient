@@ -1,28 +1,23 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using RestAPI.Models;
-using RestAPI.Models.Data;
 using RestAPI.Models.Services;
 
 namespace RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class ContractController : ControllerBase
     {
         private readonly ILogger<ContractController> logger;
-        private readonly FirstDbContext db;
         private readonly ContractsService service;
         private readonly IMemoryCache memoryCache;
         private readonly CacheVersion version;
 
-        public ContractController(FirstDbContext _db, ILogger<ContractController> _logger,
+        public ContractController(ContractsService _service, ILogger<ContractController> _logger,
             IMemoryCache _memoryCache, CacheVersion _version)
         {
-            this.db = _db;
-            this.service = new ContractsService(this.db);
+            service = _service;
             logger = _logger;
             memoryCache = _memoryCache;
             version = _version;

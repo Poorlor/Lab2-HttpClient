@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using RestAPI.Models;
@@ -80,25 +79,12 @@ namespace Npp
             return ReportsService.Calculate(employees, contracts, filter);
         }
 
-        public async Task Authenticate(string login, string password, bool register)
-        {
-            var route = register ? "Autorize/register" : "Autorize/login";
-            using var response = await client.PostAsJsonAsync(route, new { login, password });
-            await Check(response);
-            var result = await response.Content.ReadFromJsonAsync<JsonElement>();
-            var token = result.GetProperty("token").GetString();
-            if (string.IsNullOrEmpty(token)) throw new InvalidDataException("Сервер не вернул токен.");
-            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        }
-
         public static string Describe(Exception e) => e switch
         {
-            HttpRequestException { StatusCode: HttpStatusCode.Unauthorized } =>
-                "Сеанс завершён. Откройте клиент заново и войдите в систему.",
             HttpRequestException { StatusCode: HttpStatusCode.NotFound } =>
                 "Адрес API не найден. Проверьте адрес сервера и версию проекта.",
             HttpRequestException { StatusCode: null } =>
-                "Нет соединения с REST API. Проверьте, запущен ли сервер, и совпадает ли адрес. Для HTTPS нужен доверенный сертификат.",
+                "Нет соединения с REST API. Запустите сервер и нажмите «Обновить».",
             TaskCanceledException => "Время ожидания ответа сервера истекло.",
             JsonException => "Сервер прислал данные в неожиданном формате.",
             _ => e.Message
@@ -107,8 +93,6 @@ namespace Npp
         static async Task Check(HttpResponseMessage response)
         {
             if (response.IsSuccessStatusCode) return;
-            if (response.StatusCode == HttpStatusCode.Unauthorized && response.Content.Headers.ContentLength == 0)
-                response.EnsureSuccessStatusCode();
             var body = await response.Content.ReadAsStringAsync();
             var message = "Ошибка сервера " + (int)response.StatusCode;
             if (body.StartsWith('{'))

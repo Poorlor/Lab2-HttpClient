@@ -1,14 +1,14 @@
 using Microsoft.EntityFrameworkCore;
-using RestAPI.Models.Abstractions;
+using RestAPI.Abstractions;
 using RestAPI.Models.Data;
 
 namespace RestAPI.Models.Services
 {
     public class OrganizationsService : AbstractionService, ICommonService<Organization, (string Number, int SiteId)>
     {
-        private readonly FirstDbContext db;
+        private readonly AppDbContext db;
 
-        public OrganizationsService(FirstDbContext _db)
+        public OrganizationsService(AppDbContext _db)
         {
             this.db = _db;
         }

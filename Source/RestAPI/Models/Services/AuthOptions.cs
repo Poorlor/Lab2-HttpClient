@@ -1,7 +1,7 @@
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Cryptography;
 
-namespace RestAPI.Models
+namespace RestAPI.Models.Services
 {
     public class AuthOptions
     {

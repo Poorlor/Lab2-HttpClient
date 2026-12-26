@@ -9,9 +9,8 @@ namespace Npp
         {
             CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("ru-RU");
             ApplicationConfiguration.Initialize();
-            using var login = new LoginForm();
-            if (login.ShowDialog() == DialogResult.OK)
-                Application.Run(new MainForm(login.Api));
+            using var client = new HttpClient { BaseAddress = new Uri("http://localhost:5251/api/") };
+            Application.Run(new MainForm(new ApiClient(client)));
         }
     }
 }

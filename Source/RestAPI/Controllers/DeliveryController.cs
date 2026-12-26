@@ -1,21 +1,18 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RestAPI.Models;
-using RestAPI.Models.Data;
 using RestAPI.Models.Services;
 
 namespace RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class DeliveryController : ControllerBase
     {
         private readonly DeliveriesService service;
 
-        public DeliveryController(FirstDbContext _db)
+        public DeliveryController(DeliveriesService _service)
         {
-            service = new DeliveriesService(_db);
+            service = _service;
         }
 
         [HttpGet]

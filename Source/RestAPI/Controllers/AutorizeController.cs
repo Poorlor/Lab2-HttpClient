@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using RestAPI.Models;
-using RestAPI.Models.Data;
 using RestAPI.Models.Services;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -14,9 +13,9 @@ namespace RestAPI.Controllers
     {
         private readonly AuthService service;
 
-        public AutorizeController(FirstDbContext _db)
+        public AutorizeController(AuthService _service)
         {
-            service = new AuthService(_db);
+            service = _service;
         }
 
         [HttpPost("login")]

@@ -2,10 +2,9 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi;
 using OfficeOpenXml;
 using RestAPI.Models;
-using RestAPI.Models.Abstractions;
+using RestAPI.Abstractions;
 using RestAPI.Models.Data;
 using RestAPI.Models.Services;
 
@@ -30,20 +29,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-builder.Services.AddSwaggerGen(options =>
-{
-    options.SwaggerDoc("v1", new OpenApiInfo { Title = "RestAPI — Научно-производственное предприятие", Version = "v1" });
-    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-    {
-        Type = SecuritySchemeType.Http,
-        Scheme = "bearer",
-        BearerFormat = "JWT"
-    });
-    options.AddSecurityRequirement(doc => new OpenApiSecurityRequirement
-    {
-        [new OpenApiSecuritySchemeReference("Bearer", doc)] = []
-    });
-});
+builder.Services.AddSwaggerGen();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSingleton<IMemoryCache>(new MemoryCache(new MemoryCacheOptions
@@ -60,11 +46,15 @@ var connection = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder
     DataSource = Path.Combine(folder, "enterprise.db"),
     ForeignKeys = true
 };
-builder.Services.AddDbContext<FirstDbContext>(opt => opt.UseSqlite(connection.ToString()));
+builder.Services.AddDbContext<AppDbContext>(opt => opt.UseSqlite(connection.ToString()));
 builder.Services.AddScoped<ICommonService<Employee, int>, EmployeesService>();
 builder.Services.AddScoped<ICommonService<Contract, string>, ContractsService>();
 builder.Services.AddScoped<ICommonService<Organization, (string, int)>, OrganizationsService>();
-builder.Services.AddScoped<AuthService, AuthService>();
+builder.Services.AddScoped<EmployeesService>();
+builder.Services.AddScoped<ContractsService>();
+builder.Services.AddScoped<DeliveriesService>();
+builder.Services.AddScoped<OrganizationsService>();
+builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ReportsService, ReportsService>();
 builder.Services.AddScoped<ImportService, ImportService>();
 
@@ -74,7 +64,7 @@ ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<FirstDbContext>();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await Bootstrap.Initialize(db);
 }
 

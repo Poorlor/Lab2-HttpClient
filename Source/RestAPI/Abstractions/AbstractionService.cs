@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace RestAPI.Models.Abstractions
+namespace RestAPI.Abstractions
 {
     public abstract class AbstractionService
     {

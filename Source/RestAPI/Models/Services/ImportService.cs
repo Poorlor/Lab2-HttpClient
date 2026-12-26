@@ -12,9 +12,9 @@ namespace RestAPI.Models.Services
 {
     public class ImportService
     {
-        private readonly FirstDbContext db;
+        private readonly AppDbContext db;
 
-        public ImportService(FirstDbContext _db)
+        public ImportService(AppDbContext _db)
         {
             this.db = _db;
         }

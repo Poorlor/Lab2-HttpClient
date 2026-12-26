@@ -1,14 +1,14 @@
 using Microsoft.EntityFrameworkCore;
-using RestAPI.Models.Abstractions;
+using RestAPI.Abstractions;
 using RestAPI.Models.Data;
 
 namespace RestAPI.Models.Services
 {
     public class DeliveriesService : AbstractionService
     {
-        private readonly FirstDbContext db;
+        private readonly AppDbContext db;
 
-        public DeliveriesService(FirstDbContext _db)
+        public DeliveriesService(AppDbContext _db)
         {
             this.db = _db;
         }

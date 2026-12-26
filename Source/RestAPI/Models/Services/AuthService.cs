@@ -1,15 +1,15 @@
 using Microsoft.AspNetCore.Identity;
 using RestAPI.Models.Data;
-using RestAPI.Models.Abstractions;
+using RestAPI.Abstractions;
 
 namespace RestAPI.Models.Services
 {
     public class AuthService : AbstractionService
     {
-        private readonly FirstDbContext db;
+        private readonly AppDbContext db;
         private readonly PasswordHasher<Account> hasher = new PasswordHasher<Account>();
 
-        public AuthService(FirstDbContext _db)
+        public AuthService(AppDbContext _db)
         {
             this.db = _db;
         }

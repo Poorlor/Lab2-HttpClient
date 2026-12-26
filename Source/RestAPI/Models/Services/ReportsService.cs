@@ -1,5 +1,5 @@
 using System.Globalization;
-using RestAPI.Models.Abstractions;
+using RestAPI.Abstractions;
 
 namespace RestAPI.Models.Services
 {

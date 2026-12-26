@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using RestAPI.Models.Abstractions;
+using RestAPI.Abstractions;
 using RestAPI.Models.Data;
 
 namespace RestAPI.Models.Services
@@ -7,9 +7,9 @@ namespace RestAPI.Models.Services
     public class ContractsService : AbstractionService, ICommonService<Contract, string>
     {
         private readonly int pageSize = 10;
-        private readonly FirstDbContext db;
+        private readonly AppDbContext db;
 
-        public ContractsService(FirstDbContext _db)
+        public ContractsService(AppDbContext _db)
         {
             this.db = _db;
         }

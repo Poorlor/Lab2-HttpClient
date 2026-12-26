@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RestAPI.Models.Services;
 using RestAPI.Models;
@@ -7,7 +6,6 @@ namespace RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class ExchangeController : ControllerBase
     {
         private readonly ReportsService service;

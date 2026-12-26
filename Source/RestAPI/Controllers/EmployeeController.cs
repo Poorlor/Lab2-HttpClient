@@ -1,28 +1,23 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using RestAPI.Models;
-using RestAPI.Models.Data;
 using RestAPI.Models.Services;
 
 namespace RestAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class EmployeeController : ControllerBase
     {
         private readonly ILogger<EmployeeController> logger;
-        private readonly FirstDbContext db;
         private readonly EmployeesService service;
         private readonly IMemoryCache memoryCache;
         private readonly CacheVersion version;
 
-        public EmployeeController(FirstDbContext _db, ILogger<EmployeeController> _logger,
+        public EmployeeController(EmployeesService _service, ILogger<EmployeeController> _logger,
             IMemoryCache _memoryCache, CacheVersion _version)
         {
-            this.db = _db;
-            this.service = new EmployeesService(this.db);
+            service = _service;
             logger = _logger;
             memoryCache = _memoryCache;
             version = _version;

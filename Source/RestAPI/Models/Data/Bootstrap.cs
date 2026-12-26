@@ -9,7 +9,7 @@ public static class Bootstrap
         typeof(Bootstrap).Assembly.GetManifestResourceStream("RestAPI.Data." + file)
         ?? throw new FileNotFoundException(file);
 
-    public static async Task Initialize(FirstDbContext db)
+    public static async Task Initialize(AppDbContext db)
     {
         if (await db.Database.CanConnectAsync())
         {

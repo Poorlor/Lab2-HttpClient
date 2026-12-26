@@ -68,7 +68,7 @@ namespace Npp
             Controls.Add(tabs);
             Controls.Add(filters);
             Controls.Add(strip);
-            Shown += async (_, _) => await Safe(async () => { await LoadData(); if (data.Alerts.Length > 0) ShowAlerts(); });
+            Shown += async (_, _) => await Safe(() => LoadData());
         }
 
         static DateTimePicker Picker() => new() { Format = DateTimePickerFormat.Short, Width = 132, ShowCheckBox = true, Checked = false };

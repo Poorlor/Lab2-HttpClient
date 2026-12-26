@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using RestAPI.Models.Abstractions;
+using RestAPI.Abstractions;
 using RestAPI.Models.Data;
 
 namespace RestAPI.Models.Services
@@ -7,9 +7,9 @@ namespace RestAPI.Models.Services
     public class EmployeesService : AbstractionService, ICommonService<Employee, int>
     {
         private readonly int pageSize = 10;
-        private readonly FirstDbContext db;
+        private readonly AppDbContext db;
 
-        public EmployeesService(FirstDbContext _db)
+        public EmployeesService(AppDbContext _db)
         {
             this.db = _db;
         }

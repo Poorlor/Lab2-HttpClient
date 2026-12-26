@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace RestAPI.Models.Data;
 
-public partial class FirstDbContext : DbContext
+public partial class AppDbContext : DbContext
 {
-    public FirstDbContext(DbContextOptions<FirstDbContext> options)
+    public AppDbContext(DbContextOptions<AppDbContext> options)
         : base(options)
     {
     }
