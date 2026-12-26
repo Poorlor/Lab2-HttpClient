@@ -1,45 +1,44 @@
 using System.Globalization;
+using Avalonia;
 using Microsoft.AspNetCore.Builder;
 using RestAPI;
 
-namespace Npp
-{
-    internal static class Program
-    {
-        [STAThread]
-        static void Main()
-        {
-            CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("ru-RU");
-            ApplicationConfiguration.Initialize();
+namespace Npp;
 
-            WebApplication? server = null;
+internal static class Program
+{
+    [STAThread]
+    static void Main(string[] args)
+    {
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("ru-RU");
+        using var client = new HttpClient { BaseAddress = new Uri(ApiHost.Address + "/api/") };
+        WebApplication? server = null;
+        bool started = false;
+
+        try
+        {
             try
             {
                 server = ApiHost.Build(contentRoot: AppContext.BaseDirectory, url: ApiHost.Address);
-                Task.Run(() => ApiHost.StartAsync(server)).GetAwaiter().GetResult();
+                ApiHost.StartAsync(server).GetAwaiter().GetResult();
+                started = true;
+                App.Api = new ApiClient(client);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Не удалось запустить REST API.\r\n\r\n" + ex.Message,
-                    "Учёт поставок", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                if (server != null)
-                    Task.Run(async () => await server.DisposeAsync()).GetAwaiter().GetResult();
-                return;
+                App.StartupError = ex.GetBaseException().Message;
             }
 
-            try
-            {
-                using var client = new HttpClient { BaseAddress = new Uri(ApiHost.Address + "/api/") };
-                Application.Run(new MainForm(new ApiClient(client)));
-            }
-            finally
-            {
+            AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont().StartWithClassicDesktopLifetime(args);
+        }
+        finally
+        {
+            if (server != null)
                 Task.Run(async () =>
                 {
                     await using var app = server;
-                    await app.StopAsync();
+                    if (started) await app.StopAsync();
                 }).GetAwaiter().GetResult();
-            }
         }
     }
 }

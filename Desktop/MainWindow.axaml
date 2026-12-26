@@ -1,0 +1,26 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Npp.MainWindow"
+        Title="Новые аналитические системы — Учёт поставок ПО"
+        Width="1140" Height="660" MinWidth="830" MinHeight="480"
+        WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="12">
+    <ContentControl x:Name="FiltersHost" />
+    <TabControl x:Name="Sections" Grid.Row="1">
+      <TabItem Header="Сотрудники" />
+      <TabItem Header="Договоры" />
+      <TabItem Header="Поставки" />
+      <TabItem Header="Организации" />
+      <TabItem Header="Отчёты" />
+      <TabItem Header="Графики" />
+      <TabItem Header="Импорт/Экспорт" />
+    </TabControl>
+    <DockPanel Grid.Row="2" Margin="0,8,0,0">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="AlertsButton" IsVisible="False" />
+        <Button x:Name="SwaggerButton" Content="Swagger" />
+      </StackPanel>
+      <TextBlock x:Name="StatusLine" VerticalAlignment="Center" TextWrapping="Wrap" />
+    </DockPanel>
+  </Grid>
+</Window>

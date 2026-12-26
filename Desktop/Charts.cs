@@ -4,24 +4,32 @@ using LiveChartsCore.Measure;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.SKCharts;
 using LiveChartsCore.SkiaSharpView.VisualElements;
-using LiveChartsCore.SkiaSharpView.WinForms;
+using LiveChartsCore.SkiaSharpView.Avalonia;
+using Avalonia.Controls;
+using Avalonia.Layout;
 using RestAPI.Models;
+using RestAPI.Models.Data;
 using SkiaSharp;
 
 namespace Npp
 {
     internal static class Charts
     {
+        static Charts()
+        {
+            using var font = Bootstrap.Open("DejaVuSans.ttf");
+            var typeface = SKTypeface.FromStream(font);
+            LiveCharts.Configure(settings => settings.HasTextSettings(new TextSettings { DefaultTypeface = typeface }));
+        }
+
         static DrawnLabelVisual Heading(string name) => new() { Label = { Text = name, TextSize = 18, Paint = new SolidColorPaint(SKColors.Black) } };
         public static Control Build(ChartData data, int index)
         {
-            if (data.Labels.Length == 0) return new Label { Text = "За выбранный период данных нет.", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter };
+            if (data.Labels.Length == 0) return new TextBlock { Text = "За выбранный период данных нет.", HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             if (index == 1)
             {
                 return new PieChart
                 {
-                    Dock = DockStyle.Fill,
-                    BackColor = Color.White,
                     Title = Heading(data.Title),
                     LegendPosition = LegendPosition.Bottom,
                     AnimationsSpeed = TimeSpan.FromMilliseconds(1),
@@ -37,8 +45,6 @@ namespace Npp
                 new ColumnSeries<double> { Name = data.Unit, Values = data.Values, Padding = index == 3 ? 0 : 4, MaxBarWidth = index == 3 ? 1500 : 60 };
             return new CartesianChart
             {
-                BackColor = Color.White,
-                Dock = DockStyle.Fill,
                 AnimationsSpeed = TimeSpan.FromMilliseconds(1),
                 Series = [series],
                 LegendPosition = LegendPosition.Bottom,
