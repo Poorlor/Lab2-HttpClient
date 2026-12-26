@@ -51,9 +51,25 @@ namespace Npp
             }
         }
 
-        public async Task<Overview> Read(Filter filter)
+        async Task<List<Employee>> ReadEmployees(bool waitForServer)
         {
-            var employees = await GetAllPages<Employee>(GetEmployeesAsync);
+            for (int attempt = 0; ; attempt++)
+            {
+                try
+                {
+                    return await GetAllPages<Employee>(GetEmployeesAsync);
+                }
+                catch (HttpRequestException e) when (waitForServer && attempt < 60 &&
+                    e.HttpRequestError == HttpRequestError.ConnectionError)
+                {
+                    await Task.Delay(500);
+                }
+            }
+        }
+
+        public async Task<Overview> Read(Filter filter, bool waitForServer = false)
+        {
+            var employees = await ReadEmployees(waitForServer);
             var contracts = await GetAllPages<Contract>(GetContractsAsync);
             var deliveries = await GetDeliveriesAsync();
             var organizations = await GetOrganizationsAsync();
